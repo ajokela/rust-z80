@@ -41,6 +41,9 @@ extern crate core;
 #[macro_use]
 mod macros;
 
+// Float module contains soft-float implementations (e.g., __subdf3) that use f32/f64
+// Z80 doesn't support these types, so exclude the module
+#[cfg(not(target_arch = "z80"))]
 pub mod float;
 pub mod int;
 pub mod math;

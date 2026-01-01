@@ -128,6 +128,14 @@ pub fn initialize_available_targets() {
         LLVMInitializeAVRAsmParser
     );
     init_target!(
+        llvm_component = "z80",
+        LLVMInitializeZ80TargetInfo,
+        LLVMInitializeZ80Target,
+        LLVMInitializeZ80TargetMC,
+        LLVMInitializeZ80AsmPrinter,
+        LLVMInitializeZ80AsmParser
+    );
+    init_target!(
         llvm_component = "m68k",
         LLVMInitializeM68kTargetInfo,
         LLVMInitializeM68kTarget,

@@ -1,3 +1,4 @@
+// Z80 needs the support module from libm but not the actual FP function implementations
 #[rustfmt::skip]
 #[allow(dead_code)]
 #[allow(unused_imports)]
@@ -5,6 +6,8 @@
 #[path = "../../../libm/src/math/mod.rs"]
 pub(crate) mod libm_math;
 
+// For non-Z80 targets, the macro generates the actual intrinsic wrappers
+#[cfg(not(target_arch = "z80"))]
 macro_rules! libm_intrinsics {
     ($(fn $fun:ident($($iid:ident : $ity:ty),+) -> $oty:ty;)+) => {
         intrinsics! {
@@ -17,8 +20,18 @@ macro_rules! libm_intrinsics {
     }
 }
 
+// Z80 does not support f32/f64, so skip all the libm function implementations
+#[cfg(target_arch = "z80")]
+macro_rules! libm_intrinsics {
+    ($(fn $fun:ident($($iid:ident : $ity:ty),+) -> $oty:ty;)+) => {
+        // No-op for Z80 - these functions use f32/f64 which we don't support
+    }
+}
+
 /// This set of functions is well tested in `libm` and known to provide similar performance to
 /// system `libm`, as well as the same or better accuracy.
+/// Z80 doesn't support f32/f64, so exclude the entire module
+#[cfg(not(target_arch = "z80"))]
 pub mod full_availability {
     #[cfg(f16_enabled)]
     libm_intrinsics! {
@@ -122,7 +135,9 @@ pub mod full_availability {
 ///     - <https://github.com/rust-lang/rust/issues/128533>
 /// - All unix targets (linux, macos, freebsd, android, etc)
 /// - wasm with known target_os
+// Z80 doesn't support f32/f64, so exclude from partial_availability too
 #[cfg(not(any(
+    target_arch = "z80",
     all(
         target_arch = "x86",
         not(target_feature = "sse2"),

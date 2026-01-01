@@ -392,9 +392,7 @@ extern "C" void LLVMRustAddLibraryInfo(LLVMTargetMachineRef T,
     TLII.disableAllFunctions();
   unwrap(PMR)->add(new TargetLibraryInfoWrapperPass(TLII));
 #if LLVM_VERSION_GE(22, 0)
-  unwrap(PMR)->add(new RuntimeLibraryInfoWrapper(
-      TargetTriple, Options->ExceptionModel, Options->FloatABIType,
-      Options->EABIVersion, Options->MCOptions.ABIName, Options->VecLib));
+  unwrap(PMR)->add(new RuntimeLibraryInfoWrapper(TargetTriple));
 #endif
 }
 

@@ -988,6 +988,7 @@ impl Target {
             | Arch::PowerPC64LE
             | Arch::SpirV
             | Arch::Xtensa
+            | Arch::Z80
             | Arch::Other(_) => &[],
         }
     }
@@ -1019,6 +1020,7 @@ impl Target {
             | Arch::PowerPC64LE
             | Arch::SpirV
             | Arch::Xtensa
+            | Arch::Z80
             | Arch::Other(_) => &[],
         }
     }

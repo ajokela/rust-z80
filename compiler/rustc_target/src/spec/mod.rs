@@ -1559,6 +1559,8 @@ supported_targets! {
 
     ("avr-none", avr_none),
 
+    ("z80-unknown-none-elf", z80_unknown_none_elf),
+
     ("x86_64-unknown-l4re-uclibc", x86_64_unknown_l4re_uclibc),
 
     ("aarch64-unknown-redox", aarch64_unknown_redox),
@@ -1885,6 +1887,7 @@ crate::target_spec_enum! {
         X86 = "x86",
         X86_64 = "x86_64",
         Xtensa = "xtensa",
+        Z80 = "z80",
     }
     other_variant = Other;
 }
@@ -1923,6 +1926,7 @@ impl Arch {
             Self::X86 => sym::x86,
             Self::X86_64 => sym::x86_64,
             Self::Xtensa => sym::xtensa,
+            Self::Z80 => sym::z80,
             Self::Other(name) => rustc_span::Symbol::intern(name),
         }
     }
@@ -1941,7 +1945,7 @@ impl Arch {
             AArch64 | AmdGpu | Arm | Arm64EC | Avr | CSky | Hexagon | LoongArch32 | LoongArch64
             | M68k | Mips | Mips32r6 | Mips64 | Mips64r6 | Msp430 | Nvptx64 | PowerPC
             | PowerPC64 | PowerPC64LE | RiscV32 | RiscV64 | S390x | Sparc | Sparc64 | Wasm32
-            | Wasm64 | X86 | X86_64 | Xtensa => true,
+            | Wasm64 | X86 | X86_64 | Xtensa | Z80 => true,
         }
     }
 }
@@ -3436,6 +3440,7 @@ impl Target {
             | Arch::SpirV
             | Arch::Wasm32
             | Arch::Wasm64
+            | Arch::Z80
             | Arch::Other(_) => return None,
         })
     }
